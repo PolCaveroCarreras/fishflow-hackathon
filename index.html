@@ -38,7 +38,9 @@ th{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.
 <script>
 fetch('data.json').then(r=>r.json()).then(d=>{
 const app=document.getElementById('app');
+const loadedAt=new Date().toLocaleTimeString();
 app.innerHTML=`
+<p style="color:var(--muted);font-size:.75rem;text-align:right">Data loaded at ${loadedAt}</p>
 <h1>🐟 ${d.title}</h1>
 <p class="subtitle">${d.subtitle}</p>
 
