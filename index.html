@@ -36,32 +36,64 @@ th{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.
 <body>
 <div class="container" id="app">Loading...</div>
 <script>
-fetch('data.json').then(r=>r.json()).then(d=>{
-const app=document.getElementById('app');
-const loadedAt=new Date().toLocaleTimeString();
-app.innerHTML=`
-<p style="color:var(--muted);font-size:.75rem;text-align:right">Data loaded at ${loadedAt}</p>
-<h1>🐟 ${d.title}</h1>
-<p class="subtitle">${d.subtitle}</p>
+// ─── COMPONENTS ─────────────────────────────────────────
+// Each function takes data in, returns HTML out. That's it.
 
-<h2>📊 Key Metrics</h2>
-<div class="metrics">${d.metrics.map(m=>`<div class="metric"><div class="value">${m.value}</div><div class="label">${m.label}</div></div>`).join('')}</div>
+const Header = (d) => `
+  <p style="color:var(--muted);font-size:.75rem;text-align:right">Data loaded at ${new Date().toLocaleTimeString()}</p>
+  <h1>🐟 ${d.title}</h1>
+  <p class="subtitle">${d.subtitle}</p>
+`;
 
-<h2>🎯 Problem Statement</h2>
-<div class="card"><p>${d.problem}</p><p style="margin-top:.75rem"><strong>Our goal:</strong> ${d.goal}</p></div>
+const MetricsGrid = (metrics) => `
+  <h2>📊 Key Metrics</h2>
+  <div class="metrics">
+    ${metrics.map(m => `
+      <div class="metric">
+        <div class="value">${m.value}</div>
+        <div class="label">${m.label}</div>
+      </div>
+    `).join('')}
+  </div>
+`;
 
-<h2>💡 Solution</h2>
-<div class="card"><p>${d.solution}</p><div style="margin-top:1rem">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+const ProblemCard = (d) => `
+  <h2>🎯 Problem Statement</h2>
+  <div class="card">
+    <p>${d.problem}</p>
+    <p style="margin-top:.75rem"><strong>Our goal:</strong> ${d.goal}</p>
+  </div>
+`;
 
-<h2>📈 Results</h2>
-<div class="chart-row"><canvas id="accuracyChart"></canvas><canvas id="populationChart"></canvas></div>
+const SolutionCard = (d) => `
+  <h2>💡 Solution</h2>
+  <div class="card">
+    <p>${d.solution}</p>
+    <div style="margin-top:1rem">${d.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+  </div>
+`;
 
-<h2>🏆 Before vs After</h2>
-<table><thead><tr><th>Metric</th><th>Before</th><th>FishFlow</th><th>Improvement</th></tr></thead>
-<tbody>${d.comparison.map(r=>`<tr><td>${r.metric}</td><td>${r.before}</td><td>${r.after}</td><td><strong>${r.improvement}</strong></td></tr>`).join('')}</tbody></table>
+const Charts = () => `
+  <h2>📈 Results</h2>
+  <div class="chart-row">
+    <canvas id="accuracyChart"></canvas>
+    <canvas id="populationChart"></canvas>
+  </div>
+`;
 
-<h2>🏗️ Architecture</h2>
-<div class="mermaid-box">┌─────────────┐    ┌──────────────┐    ┌─────────────┐
+const ComparisonTable = (rows) => `
+  <h2>🏆 Before vs After</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Before</th><th>FishFlow</th><th>Improvement</th></tr></thead>
+    <tbody>${rows.map(r => `
+      <tr><td>${r.metric}</td><td>${r.before}</td><td>${r.after}</td><td><strong>${r.improvement}</strong></td></tr>
+    `).join('')}</tbody>
+  </table>
+`;
+
+const Architecture = () => `
+  <h2>🏗️ Architecture</h2>
+  <div class="mermaid-box">┌─────────────┐    ┌──────────────┐    ┌─────────────┐
 │  Underwater  │───▶│  Jetson Nano │───▶│  API Gateway│
 │   Camera     │    │  (ONNX RT)   │    │  + Lambda   │
 └─────────────┘    └──────────────┘    └──────┬──────┘
@@ -71,17 +103,52 @@ app.innerHTML=`
                    │  Dashboard   │    │  (species   │
                    │              │    │   counts)   │
                    └──────────────┘    └─────────────┘</div>
-
-<h2>👥 Team</h2>
-<div class="team">${d.team.map(m=>`<div class="member"><div class="avatar">${m.emoji}</div><div class="name">${m.name}</div><div class="role">${m.role}</div></div>`).join('')}</div>
 `;
 
-const colors={accent:'#38bdf8',accent2:'#818cf8'};
-Chart.defaults.color='#94a3b8';Chart.defaults.borderColor='#334155';
+const TeamGrid = (team) => `
+  <h2>👥 Team</h2>
+  <div class="team">
+    ${team.map(m => `
+      <div class="member">
+        <div class="avatar">${m.emoji}</div>
+        <div class="name">${m.name}</div>
+        <div class="role">${m.role}</div>
+      </div>
+    `).join('')}
+  </div>
+`;
 
-new Chart(document.getElementById('accuracyChart'),{type:'bar',data:{labels:d.charts.accuracy.labels,datasets:[{label:'Accuracy %',data:d.charts.accuracy.data,backgroundColor:[colors.accent,colors.accent,colors.accent2,colors.accent,colors.accent2]}]},options:{plugins:{title:{display:true,text:'Accuracy by Habitat',color:'#e2e8f0'}},scales:{y:{beginAtZero:false,min:80}}}});
+// ─── APP ────────────────────────────────────────────────
+// Assemble components into the full page. Order matters here.
 
-new Chart(document.getElementById('populationChart'),{type:'line',data:{labels:d.charts.population.labels,datasets:d.charts.population.series.map(s=>({label:s.name,data:s.data,borderColor:s.color,tension:.3}))},options:{plugins:{title:{display:true,text:'Population Trends (2026)',color:'#e2e8f0'}}}});
+fetch('data.json').then(r=>r.json()).then(d=>{
+  document.getElementById('app').innerHTML =
+    Header(d) +
+    MetricsGrid(d.metrics) +
+    ProblemCard(d) +
+    SolutionCard(d) +
+    Charts() +
+    ComparisonTable(d.comparison) +
+    Architecture() +
+    TeamGrid(d.team);
+
+  // Charts need the canvas to exist first, so we init after render
+  const colors = {accent:'#38bdf8', accent2:'#818cf8'};
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = '#334155';
+
+  new Chart(document.getElementById('accuracyChart'), {
+    type: 'bar',
+    data: {labels: d.charts.accuracy.labels, datasets: [{label:'Accuracy %', data: d.charts.accuracy.data, backgroundColor:[colors.accent,colors.accent,colors.accent2,colors.accent,colors.accent2]}]},
+    options: {plugins:{title:{display:true,text:'Accuracy by Habitat',color:'#e2e8f0'}},scales:{y:{beginAtZero:false,min:80}}}
+  });
+
+  new Chart(document.getElementById('populationChart'), {
+    type: 'line',
+    data: {labels: d.charts.population.labels, datasets: d.charts.population.series.map(s=>({label:s.name,data:s.data,borderColor:s.color,tension:.3}))},
+    options: {plugins:{title:{display:true,text:'Population Trends (2026)',color:'#e2e8f0'}}}
+  });
+
 }).catch(e=>{document.getElementById('app').innerHTML=`<p style="color:#f87171">Error loading data: ${e.message}. Are you running a local server?</p>`});
 </script>
 </body>
