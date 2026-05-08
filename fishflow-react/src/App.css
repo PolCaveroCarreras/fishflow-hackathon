@@ -1,0 +1,25 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f172a;--surface:#1e293b;--accent:#38bdf8;--accent2:#818cf8;--text:#e2e8f0;--muted:#94a3b8}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:1000px;margin:0 auto;padding:2rem}
+h1{font-size:2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+h2{color:var(--accent);margin:2.5rem 0 1rem;font-size:1.4rem;border-bottom:1px solid #334155;padding-bottom:.5rem}
+.subtitle{color:var(--muted);font-size:1.1rem;margin-bottom:2rem}
+.card{background:var(--surface);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.metric{text-align:center;padding:1.5rem;background:var(--surface);border-radius:12px;border:1px solid #334155}
+.metric .value{font-size:2.2rem;font-weight:700;color:var(--accent)}
+.metric .label{color:var(--muted);font-size:.85rem;margin-top:.25rem}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.chart-row{grid-template-columns:1fr}}
+canvas{background:var(--surface);border-radius:12px;padding:1rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid #334155}
+th{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1rem}
+.member{background:var(--surface);border-radius:12px;padding:1.25rem;text-align:center}
+.member .name{font-weight:600;margin-top:.5rem}
+.member .role{color:var(--muted);font-size:.85rem}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem}
+.tag{display:inline-block;background:#334155;color:var(--accent);padding:.2rem .6rem;border-radius:6px;font-size:.75rem;margin:.2rem}
+.mermaid-box{background:var(--surface);border-radius:12px;padding:1.5rem;text-align:center;color:var(--muted);font-family:monospace;white-space:pre;font-size:.8rem;overflow-x:auto}
