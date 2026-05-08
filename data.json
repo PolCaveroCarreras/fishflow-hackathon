@@ -1,0 +1,40 @@
+{
+  "title": "FishFlow",
+  "subtitle": "Real-time Marine Species Classification & Population Tracking — Hackathon 2026",
+  "metrics": [
+    { "value": "94.7%", "label": "Classification Accuracy" },
+    { "value": "12ms", "label": "Avg Inference Latency" },
+    { "value": "847", "label": "Species Identified" },
+    { "value": "1.2M", "label": "Images Processed" }
+  ],
+  "problem": "Marine biologists spend <strong>40+ hours/week</strong> manually classifying fish species from underwater camera footage. Existing tools are slow, inaccurate on tropical species, and can't run at the edge on research vessels.",
+  "goal": "Build a lightweight, real-time fish classification pipeline that runs on-device and reports population trends to a central dashboard.",
+  "solution": "FishFlow uses a distilled MobileNet-v4 model fine-tuned on the FishNet-847 dataset, deployed via ONNX Runtime on edge devices (Jetson Nano). Detections stream to a serverless backend (Lambda + DynamoDB) powering a live population dashboard.",
+  "tags": ["PyTorch", "ONNX", "Lambda", "DynamoDB", "Jetson Nano", "React"],
+  "comparison": [
+    { "metric": "Classification time/image", "before": "45s", "after": "12ms", "improvement": "3,750×" },
+    { "metric": "Accuracy (tropical species)", "before": "72%", "after": "94.7%", "improvement": "+22.7pp" },
+    { "metric": "Daily throughput", "before": "~640 images", "after": "~1.2M images", "improvement": "1,875×" },
+    { "metric": "Cost per 1K classifications", "before": "$12.50", "after": "$0.03", "improvement": "99.8% reduction" }
+  ],
+  "charts": {
+    "accuracy": {
+      "labels": ["Tropical", "Temperate", "Deep Sea", "Freshwater", "Coral Reef"],
+      "data": [94.7, 96.2, 88.1, 95.4, 93.8]
+    },
+    "population": {
+      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      "series": [
+        { "name": "Clownfish", "data": [1200, 1350, 1280, 1420, 1510, 1580], "color": "#38bdf8" },
+        { "name": "Blue Tang", "data": [890, 920, 870, 950, 1020, 1100], "color": "#818cf8" },
+        { "name": "Lionfish (invasive)", "data": [2100, 2250, 2400, 2580, 2700, 2850], "color": "#f87171" }
+      ]
+    }
+  },
+  "team": [
+    { "emoji": "🦈", "name": "Alex Chen", "role": "ML Engineer" },
+    { "emoji": "🐠", "name": "Priya Sharma", "role": "Backend" },
+    { "emoji": "🐡", "name": "Marcus Johnson", "role": "Edge/Hardware" },
+    { "emoji": "🐙", "name": "Sofia Rodriguez", "role": "Frontend/Design" }
+  ]
+}
