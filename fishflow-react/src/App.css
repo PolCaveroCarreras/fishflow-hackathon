@@ -1,5 +1,6 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0f172a;--surface:#1e293b;--accent:#38bdf8;--accent2:#818cf8;--text:#e2e8f0;--muted:#94a3b8}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--accent:#0284c7;--accent2:#6366f1;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 .container{max-width:1000px;margin:0 auto;padding:2rem}
 h1{font-size:2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
@@ -7,7 +8,7 @@ h2{color:var(--accent);margin:2.5rem 0 1rem;font-size:1.4rem;border-bottom:1px s
 .subtitle{color:var(--muted);font-size:1.1rem;margin-bottom:2rem}
 .card{background:var(--surface);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.metric{text-align:center;padding:1.5rem;background:var(--surface);border-radius:12px;border:1px solid #334155}
+.metric{text-align:center;padding:1.5rem;background:var(--surface);border-radius:12px;border:1px solid var(--border,#334155)}
 .metric .value{font-size:2.2rem;font-weight:700;color:var(--accent)}
 .metric .label{color:var(--muted);font-size:.85rem;margin-top:.25rem}
 .chart-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}

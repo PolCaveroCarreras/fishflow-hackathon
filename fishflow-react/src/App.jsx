@@ -7,12 +7,14 @@ import Charts from './components/Charts'
 import ComparisonTable from './components/ComparisonTable'
 import Architecture from './components/Architecture'
 import TeamGrid from './components/TeamGrid'
+import ThemeToggle from './components/ThemeToggle'
 import './App.css'
 
 function App() {
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
   const [loadedAt, setLoadedAt] = useState(null)
+  const [dark, setDark] = useState(true)
 
   useEffect(() => {
     fetch('/data.json')
@@ -21,11 +23,16 @@ function App() {
       .catch(e => setError(e.message))
   }, [])
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+  }, [dark])
+
   if (error) return <p style={{color:'#f87171'}}>Error: {error}</p>
   if (!data) return <p>Loading...</p>
 
   return (
     <div className="container">
+      <ThemeToggle dark={dark} onToggle={() => setDark(!dark)} />
       <p style={{color:'var(--muted)',fontSize:'.75rem',textAlign:'right'}}>Data loaded at {loadedAt}</p>
       <Header title={data.title} subtitle={data.subtitle} />
       <MetricsGrid metrics={data.metrics} />
